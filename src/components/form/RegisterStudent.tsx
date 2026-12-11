@@ -3,12 +3,24 @@
 import { studentSchema } from "@/lib/schema";
 import { studentSchemaType } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronDownIcon } from "lucide-react";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useFilePicker } from "use-file-picker";
+import { Avatar, AvatarFallback, AvatarImage } from "../shadcnui/avatar";
 import { Button } from "../shadcnui/button";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "../shadcnui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../shadcnui/select";
+
+import { useState } from "react";
+import { FileSizeValidator } from "use-file-picker/validators";
+import { Separator } from "../shadcnui/separator";
+import { toast } from "../shadcnui/toast";
 
 type studentRegisterForm = {
   teacher: {
@@ -29,6 +41,7 @@ type studentRegisterForm = {
 };
 
 const RegisterStudent = ({ teacher }: studentRegisterForm) => {
+  const [image, setImage] = useState(false);
   // Stream data
   const stream = ["Arts", "Commerce", "Science"];
 
@@ -45,11 +58,36 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     mode: "all",
   });
 
+  const { openFilePicker, filesContent } = useFilePicker({
+    multiple: false,
+    accept: "image/*",
+    readAs: "DataURL",
+
+    validators: [
+      new FileSizeValidator({ maxFileSize: 5 * 1024 * 1024 /* 50 MB */ }),
+    ],
+
+    onFilesSuccessfullySelected: () => setImage(true),
+
+    onFilesRejected: () => {
+      toast.add({
+        type: "failed",
+        title: "the image file size less than 5-mb require",
+      });
+    },
+
+    onClear: () => setImage(false),
+  });
+
   // Watch stream value
   const selectedStream = useWatch({
     control,
     name: "stream",
   });
+
+  const filteredTeachers = teacher.filter((item) =>
+    item.streams.some((s) => s.stream === selectedStream),
+  );
 
   const handleSubmitForm = (fdata: studentSchemaType) => {
     console.log(fdata);
@@ -58,7 +96,30 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
   return (
     <form
       onClick={handleSubmit(handleSubmitForm)}
-      className="grid w-full place-items-center gap-6">
+      className="grid w-full place-items-center gap-2">
+      <button
+        className="grid place-items-center"
+        onClick={openFilePicker}
+        type="button">
+        {!image && (
+          <Avatar className={"size-56"}>
+            <AvatarImage src="https://placehold.co/256x256/png" />
+            <AvatarFallback></AvatarFallback>
+          </Avatar>
+        )}
+
+        {filesContent.map(({ content, name }) => (
+          <Avatar
+            className={"size-56"}
+            key={name}>
+            <AvatarImage src={content} />
+            <AvatarFallback> {name}</AvatarFallback>
+          </Avatar>
+        ))}
+      </button>
+
+      <Separator />
+
       {/* name */}
       <Controller
         name="fullName"
@@ -78,7 +139,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
           </Field>
         )}
       />
-
       {/* email */}
       <Controller
         name="email"
@@ -98,7 +158,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
           </Field>
         )}
       />
-
       {/* ph-number */}
       <Controller
         name="phNumber"
@@ -118,6 +177,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
           </Field>
         )}
       />
+      {/* stream */}
       <Controller
         name="stream"
         control={control}
@@ -143,57 +203,40 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
           </Field>
         )}
       />
-
+      {/* teacher */}
       <Controller
         name="teacher"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Subjects:</FieldLabel>
+          <Field
+            orientation="responsive"
+            data-invalid={fieldState.invalid}>
+            <Select
+              name={field.name}
+              value={field.value}
+              onValueChange={field.onChange}
+              disabled={!selectedStream}>
+              <SelectTrigger
+                id={field.name}
+                aria-invalid={fieldState.invalid}>
+                <SelectValue placeholder="Select Teacher" />
+              </SelectTrigger>
 
-            <Popover>
-              <PopoverTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled={!selectedStream}
-                    className="w-full justify-between font-normal">
-                    {field.value.length ?
-                      `${field.value.length} subjects selected`
-                    : "Select Subjects"}
-
-                    <ChevronDownIcon className="size-4" />
-                  </Button>
-                }
-              />
-
-              <PopoverContent>
-                {/* <div className="w-full">
-                  {teacher.map((streams) => (
-                    <label
-                      key={streams.fullName}
-                      htmlFor={streams.fullName}
-                      className="hover:bg-accent flex cursor-pointer items-center gap-3 rounded-md p-2">
-                      <Checkbox
-                        id={streams.fullName}
-                        checked={field.value.includes(streams.fullName)}
-                      />
-
-                      <span className="text-sm">{streams.fullName}</span>
-                    </label>
-                  ))}
-                </div> */}
-              </PopoverContent>
-            </Popover>
-
+              <SelectContent>
+                {filteredTeachers.map((item) => (
+                  <SelectItem
+                    key={item.id}
+                    value={item.fullName}>
+                    {item.fullName}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
-
       {/* submit */}
-
       <Button
         className={"w-full"}
         type="submit"

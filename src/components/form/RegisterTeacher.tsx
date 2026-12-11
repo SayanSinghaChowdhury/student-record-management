@@ -110,7 +110,7 @@ const RegisterTeacher = () => {
   return (
     <form
       onSubmit={handleSubmit(handleSubmitForm)}
-      className="grid w-full place-items-center gap-6">
+      className="grid w-full place-items-center gap-5">
       {/* Full Name */}
       <Controller
         name="fullName"

@@ -30,10 +30,12 @@ export const studentSchema = z.object({
 
   phNumber: z
     .string({ error: "enter your phone number" })
-    .min(1, { error: "we need minimum 1 character" })
+    .min(1, { error: "wrong format" })
     .max(10, { error: "maximum 10 character" }),
 
-  stream: z.string({ error: "enter your stream" }),
+  stream: z
+    .string({ error: "enter your stream" })
+    .min(1, { error: "enter your stream" }),
 
   teacher: z
     .string({ error: "select your course teacher" })
