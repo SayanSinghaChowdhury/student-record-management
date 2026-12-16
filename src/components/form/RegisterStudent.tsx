@@ -4,7 +4,6 @@ import { studentSchema } from "@/lib/schema";
 import { studentSchemaType } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { useFilePicker } from "use-file-picker";
 import { Button } from "../shadcnui/button";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
@@ -15,12 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../shadcnui/select";
-
-import { useState } from "react";
-import { FileSizeValidator } from "use-file-picker/validators";
-import { Avatar, AvatarFallback, AvatarImage } from "../shadcnui/avatar";
-import { Separator } from "../shadcnui/separator";
-import { toast } from "../shadcnui/toast";
 
 type studentRegisterForm = {
   teacher: {
@@ -41,7 +34,7 @@ type studentRegisterForm = {
 };
 
 const RegisterStudent = ({ teacher }: studentRegisterForm) => {
-  const [image, setImage] = useState(false);
+  // const [image, setImage] = useState(false);
   // Stream data
   const stream = ["Arts", "Commerce", "Science"];
 
@@ -62,25 +55,25 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     mode: "all",
   });
 
-  const { openFilePicker, filesContent } = useFilePicker({
-    multiple: false,
-    accept: "image/*",
-    readAs: "DataURL",
+  // const { openFilePicker, filesContent } = useFilePicker({
+  //   multiple: false,
+  //   accept: "image/*",
+  //   readAs: "DataURL",
 
-    validators: [
-      new FileSizeValidator({ maxFileSize: 5 * 1024 * 1024 /* 50 MB */ }),
-    ],
+  //   validators: [
+  //     new FileSizeValidator({ maxFileSize: 5 * 1024 * 1024 /* 50 MB */ }),
+  //   ],
 
-    onFilesSuccessfullySelected: () => setImage(true),
+  //   onFilesSuccessfullySelected: () => setImage(true),
 
-    onFilesRejected: () => {
-      toast.add({
-        type: "failed",
-        title: "the image file size less than 5-mb require",
-      });
-    },
-    onClear: () => setImage(false),
-  });
+  //   onFilesRejected: () => {
+  //     toast.add({
+  //       type: "failed",
+  //       title: "the image file size less than 5-mb require",
+  //     });
+  //   },
+  //   onClear: () => setImage(false),
+  // });
 
   // Watch stream value
   const selectedStream = useWatch({
@@ -98,9 +91,9 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
 
   return (
     <form
-      onClick={handleSubmit(handleSubmitForm)}
+      onSubmit={handleSubmit(handleSubmitForm)}
       className="grid items-center justify-center gap-3">
-      <button
+      {/* <button
         className="grid place-items-center"
         onClick={openFilePicker}
         type="submit">
@@ -123,37 +116,25 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
             <AvatarFallback>{name}</AvatarFallback>
           </Avatar>
         ))}
-      </button>
-
-      <Separator />
+      </button> */}
 
       {/* name */}
+
       <Controller
         name="fullName"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              FullName
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Full-name</FieldLabel>
             <Input
               {...field}
               id={field.name}
               aria-invalid={fieldState.invalid}
-              placeholder="Enter your fullname"
+              placeholder="Enter your Fullname"
               autoComplete="family-name"
               type="text"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -163,14 +144,8 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
         name="email"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              Email
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Email</FieldLabel>
             <Input
               {...field}
               id={field.name}
@@ -179,62 +154,41 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               autoComplete="email"
               type="email"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
+
       {/* ph-number */}
-      {/* <Controller
+      <Controller
         name="phNumber"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              Ph-number
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Ph-number</FieldLabel>
             <Input
               {...field}
               id={field.name}
               aria-invalid={fieldState.invalid}
               placeholder="Enter your Phone number"
               autoComplete="tel"
-              type="number"
+              type="tel"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
-      /> */}
+      />
+
       {/* stream */}
       <Controller
         name="stream"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-4 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              Stream
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Stream</FieldLabel>
             <div className="grid grid-cols-3 place-items-center gap-3">
               {stream.map((item) => (
                 <Button
-                  size={"xs"}
                   type="button"
                   disabled={!isDirty}
                   variant={field.value !== item ? "secondary" : "default"}
@@ -249,15 +203,11 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
                 </Button>
               ))}
             </div>
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
+
       {/* teacher */}
       <Controller
         name="teacher"
@@ -277,7 +227,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
                 aria-invalid={fieldState.invalid}>
                 <SelectValue placeholder="Chose your stream Teacher" />
               </SelectTrigger>
-
               <SelectContent>
                 {filteredTeachers.map((item) => (
                   <SelectItem
@@ -288,21 +237,16 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
                 ))}
               </SelectContent>
             </Select>
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
+
       {/* submit */}
       <Button
         className={"w-full"}
         type="submit"
         disabled={!isDirty}
-        size={"sm"}
         variant={"default"}>
         Register Student
       </Button>

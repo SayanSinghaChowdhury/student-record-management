@@ -110,34 +110,23 @@ const RegisterTeacher = () => {
   return (
     <form
       onSubmit={handleSubmit(handleSubmitForm)}
-      className="grid w-full place-items-center gap-3">
+      className="grid place-items-center gap-3">
       {/* Full Name */}
       <Controller
         name="fullName"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              Full-name
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Full-name</FieldLabel>
             <Input
               {...field}
               id={field.name}
               aria-invalid={fieldState.invalid}
               placeholder="Enter your Fullname"
               autoComplete="family-name"
-              type="email"
+              type="text"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -146,14 +135,8 @@ const RegisterTeacher = () => {
         name="email"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              Email
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>Email</FieldLabel>
             <Input
               {...field}
               id={field.name}
@@ -162,12 +145,7 @@ const RegisterTeacher = () => {
               autoComplete="email"
               type="email"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -177,14 +155,8 @@ const RegisterTeacher = () => {
         name="phNumber"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            data-invalid={fieldState.invalid}
-            className="mb-3.5 h-14">
-            <FieldLabel
-              className="text-xs"
-              htmlFor={field.name}>
-              ph-number
-            </FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>ph-number</FieldLabel>
             <Input
               {...field}
               id={field.name}
@@ -193,12 +165,7 @@ const RegisterTeacher = () => {
               autoComplete="tel"
               type="tel"
             />
-            {fieldState.invalid && (
-              <FieldError
-                className="text-[10px]"
-                errors={[fieldState.error]}
-              />
-            )}
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -207,16 +174,14 @@ const RegisterTeacher = () => {
         name="stream"
         control={control}
         render={({ field, fieldState }) => (
-          <Field
-            className="h-14"
-            data-invalid={fieldState.invalid}>
-            <FieldLabel className="text-xs">Stream</FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel>Stream</FieldLabel>
             {/* stream select */}
             <div className="grid w-full grid-cols-3 gap-3">
               {stream.map((item) => (
                 <Button
                   disabled={!isDirty || isSubmitting}
-                  size={"xs"}
+
                   type="button"
                   key={item}
                   onClick={() => {
@@ -233,8 +198,13 @@ const RegisterTeacher = () => {
                   {item}
                 </Button>
               ))}
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </div>
+            {fieldState.invalid && (
+              <FieldError
+                className="w-full"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
@@ -253,7 +223,7 @@ const RegisterTeacher = () => {
                 render={
                   <Button
                     type="button"
-                    size={"xs"}
+
                     variant="outline"
                     disabled={!selectedStream}
                     className="w-full justify-between font-normal">
@@ -299,9 +269,8 @@ const RegisterTeacher = () => {
       />
       {/* Submit */}
       <Button
-        disabled={!isDirty || isSubmitting}
+        disabled={!isDirty}
         type="submit"
-        size={"sm"}
         className="w-full">
         Register Teacher
       </Button>

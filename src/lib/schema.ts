@@ -6,9 +6,8 @@ export const teacherSchema = z.object({
     .min(6, "Minimum 6 characters required")
     .max(32, "Maximum 32 characters allowed"),
 
-  email: z
-    .email("Enter a valid email address")
-    .endsWith("@gmail.com", "Only Gmail addresses are allowed"),
+  email: z.email("Enter a valid email address"),
+  // .endsWith("@gmail.com", "Only Gmail addresses are allowed"),
 
   phNumber: z
     .string()
@@ -26,7 +25,7 @@ export const studentSchema = z.object({
     .min(6, { error: "we need minimum 6 character" })
     .max(32, { error: "maximum 32 character" }),
 
-  email: z.email({ error: "enter your email" }).endsWith("@gmail.com"),
+  email: z.email({ error: "enter your email" }),
 
   phNumber: z
     .string({ error: "enter your phone number" })
