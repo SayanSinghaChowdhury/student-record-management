@@ -38,6 +38,6 @@ export const studentSchema = z.object({
     .min(1, { error: "enter your stream" }),
 
   teacher: z
-    .string({ error: "select your course teacher" })
-    .min(1, { error: "select your course teacher" }),
+    .string({ error: "select your teacher" })
+    .min(1, { error: "select your teacher" }),
 });

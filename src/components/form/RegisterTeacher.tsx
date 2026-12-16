@@ -110,45 +110,64 @@ const RegisterTeacher = () => {
   return (
     <form
       onSubmit={handleSubmit(handleSubmitForm)}
-      className="grid w-full place-items-center gap-5">
+      className="grid w-full place-items-center gap-3">
       {/* Full Name */}
       <Controller
         name="fullName"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Name:</FieldLabel>
-
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              Full-name
+            </FieldLabel>
             <Input
               {...field}
-              type="text"
+              id={field.name}
               aria-invalid={fieldState.invalid}
-              placeholder="Enter your full name"
-              autoComplete="name"
+              placeholder="Enter your Fullname"
+              autoComplete="family-name"
+              type="email"
             />
-
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
-
       {/* Email */}
       <Controller
         name="email"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Email:</FieldLabel>
-
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              Email
+            </FieldLabel>
             <Input
               {...field}
-              type="email"
+              id={field.name}
               aria-invalid={fieldState.invalid}
-              placeholder="Enter your email"
+              placeholder="Enter your valid email"
               autoComplete="email"
+              type="email"
             />
-
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
@@ -158,33 +177,46 @@ const RegisterTeacher = () => {
         name="phNumber"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Number:</FieldLabel>
-
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              ph-number
+            </FieldLabel>
             <Input
               {...field}
-              type="tel"
+              id={field.name}
               aria-invalid={fieldState.invalid}
-              placeholder="Enter your number"
+              placeholder="Enter your Phone number"
               autoComplete="tel"
+              type="tel"
             />
-
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
-
       {/* Stream */}
       <Controller
         name="stream"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Stream:</FieldLabel>
+          <Field
+            className="h-14"
+            data-invalid={fieldState.invalid}>
+            <FieldLabel className="text-xs">Stream</FieldLabel>
             {/* stream select */}
             <div className="grid w-full grid-cols-3 gap-3">
               {stream.map((item) => (
                 <Button
+                  disabled={!isDirty || isSubmitting}
+                  size={"xs"}
                   type="button"
                   key={item}
                   onClick={() => {
@@ -206,21 +238,22 @@ const RegisterTeacher = () => {
           </Field>
         )}
       />
-
       {/* Multiple Subjects */}
-
       <Controller
         name="subject"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Subjects:</FieldLabel>
+          <Field
+            className="pb-10"
+            data-invalid={fieldState.invalid}>
+            <FieldLabel>Subjects</FieldLabel>
 
             <Popover>
               <PopoverTrigger
                 render={
                   <Button
                     type="button"
+                    size={"xs"}
                     variant="outline"
                     disabled={!selectedStream}
                     className="w-full justify-between font-normal">
@@ -239,8 +272,9 @@ const RegisterTeacher = () => {
                     <label
                       key={subject}
                       htmlFor={subject}
-                      className="hover:bg-accent flex cursor-pointer items-center gap-3 rounded-md p-2">
+                      className="hover:bg-accent flex cursor-pointer items-center gap-4 rounded-md p-2">
                       <Checkbox
+                        className={"size-3"}
                         id={subject}
                         checked={field.value.includes(subject)}
                         onCheckedChange={(checked) => {
@@ -252,7 +286,7 @@ const RegisterTeacher = () => {
                         }}
                       />
 
-                      <span className="text-sm">{subject}</span>
+                      <span className="text-xs">{subject}</span>
                     </label>
                   ))}
                 </div>
@@ -263,12 +297,11 @@ const RegisterTeacher = () => {
           </Field>
         )}
       />
-
       {/* Submit */}
-
       <Button
         disabled={!isDirty || isSubmitting}
         type="submit"
+        size={"sm"}
         className="w-full">
         Register Teacher
       </Button>

@@ -5,7 +5,6 @@ import { studentSchemaType } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useFilePicker } from "use-file-picker";
-import { Avatar, AvatarFallback, AvatarImage } from "../shadcnui/avatar";
 import { Button } from "../shadcnui/button";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
@@ -19,6 +18,7 @@ import {
 
 import { useState } from "react";
 import { FileSizeValidator } from "use-file-picker/validators";
+import { Avatar, AvatarFallback, AvatarImage } from "../shadcnui/avatar";
 import { Separator } from "../shadcnui/separator";
 import { toast } from "../shadcnui/toast";
 
@@ -45,7 +45,11 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
   // Stream data
   const stream = ["Arts", "Commerce", "Science"];
 
-  const { control, handleSubmit } = useForm({
+  const {
+    control,
+    handleSubmit,
+    formState: { isDirty },
+  } = useForm({
     resolver: zodResolver(studentSchema),
 
     defaultValues: {
@@ -75,7 +79,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
         title: "the image file size less than 5-mb require",
       });
     },
-
     onClear: () => setImage(false),
   });
 
@@ -96,24 +99,28 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
   return (
     <form
       onClick={handleSubmit(handleSubmitForm)}
-      className="grid w-full place-items-center gap-2">
+      className="grid items-center justify-center gap-3">
       <button
         className="grid place-items-center"
         onClick={openFilePicker}
-        type="button">
+        type="submit">
         {!image && (
-          <Avatar className={"size-56"}>
-            <AvatarImage src="https://placehold.co/256x256/png" />
-            <AvatarFallback></AvatarFallback>
+          <Avatar className="border-muted size-20 border-2 shadow-sm">
+            <AvatarImage
+              src={"https://placehold.co/184x184/png"}
+              className="object-cover"
+            />
+
+            <AvatarFallback>IMG</AvatarFallback>
           </Avatar>
         )}
 
         {filesContent.map(({ content, name }) => (
           <Avatar
-            className={"size-56"}
+            className={"size-20"}
             key={name}>
             <AvatarImage src={content} />
-            <AvatarFallback> {name}</AvatarFallback>
+            <AvatarFallback>{name}</AvatarFallback>
           </Avatar>
         ))}
       </button>
@@ -125,27 +132,45 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
         name="fullName"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>Fullname</FieldLabel>
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              FullName
+            </FieldLabel>
             <Input
               {...field}
               id={field.name}
               aria-invalid={fieldState.invalid}
-              placeholder="Enter your full name"
+              placeholder="Enter your fullname"
               autoComplete="family-name"
               type="text"
             />
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
+
       {/* email */}
       <Controller
         name="email"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              Email
+            </FieldLabel>
             <Input
               {...field}
               id={field.name}
@@ -154,17 +179,28 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               autoComplete="email"
               type="email"
             />
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
       {/* ph-number */}
-      <Controller
+      {/* <Controller
         name="phNumber"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>Ph-number</FieldLabel>
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-3.5 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              Ph-number
+            </FieldLabel>
             <Input
               {...field}
               id={field.name}
@@ -173,20 +209,34 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               autoComplete="tel"
               type="number"
             />
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
-      />
+      /> */}
       {/* stream */}
       <Controller
         name="stream"
         control={control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>Stream</FieldLabel>
+          <Field
+            data-invalid={fieldState.invalid}
+            className="mb-4 h-14">
+            <FieldLabel
+              className="text-xs"
+              htmlFor={field.name}>
+              Stream
+            </FieldLabel>
             <div className="grid grid-cols-3 place-items-center gap-3">
               {stream.map((item) => (
                 <Button
+                  size={"xs"}
+                  type="button"
+                  disabled={!isDirty}
                   variant={field.value !== item ? "secondary" : "default"}
                   onClick={() => {
                     if (field.value !== item) {
@@ -198,8 +248,13 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
                   {item}
                 </Button>
               ))}
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </div>
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
@@ -209,6 +264,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
         control={control}
         render={({ field, fieldState }) => (
           <Field
+            className="mb-4"
             orientation="responsive"
             data-invalid={fieldState.invalid}>
             <Select
@@ -219,7 +275,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               <SelectTrigger
                 id={field.name}
                 aria-invalid={fieldState.invalid}>
-                <SelectValue placeholder="Select Teacher" />
+                <SelectValue placeholder="Chose your stream Teacher" />
               </SelectTrigger>
 
               <SelectContent>
@@ -232,7 +288,12 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
                 ))}
               </SelectContent>
             </Select>
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            {fieldState.invalid && (
+              <FieldError
+                className="text-[10px]"
+                errors={[fieldState.error]}
+              />
+            )}
           </Field>
         )}
       />
@@ -240,6 +301,8 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
       <Button
         className={"w-full"}
         type="submit"
+        disabled={!isDirty}
+        size={"sm"}
         variant={"default"}>
         Register Student
       </Button>

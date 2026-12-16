@@ -23,9 +23,9 @@ const page = async () => {
 
   return (
     <section className="grid h-dvh items-center justify-center">
-      <Card className="w-sm">
+      <Card className="w-xs">
         <CardHeader className="w-full">
-          <CardTitle className="text-center text-2xl font-semibold">
+          <CardTitle className="text-center text-xl font-semibold">
             Student Details
           </CardTitle>
         </CardHeader>
