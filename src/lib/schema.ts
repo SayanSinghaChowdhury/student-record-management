@@ -16,7 +16,7 @@ export const teacherSchema = z.object({
 
   stream: z.string().min(1, "Please select a stream"),
 
-  subject: z.array(z.string()).length(6, "Please select all 6 subjects"),
+  subject: z.array(z.string()).min(1, "Please select all 6 subjects"),
 });
 
 export const studentSchema = z.object({

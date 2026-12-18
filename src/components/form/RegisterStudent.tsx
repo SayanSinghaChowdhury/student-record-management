@@ -2,7 +2,9 @@
 
 import { studentSchema } from "@/lib/schema";
 import { studentSchemaType } from "@/lib/types";
+import studentServerAction from "@/server/studentServerAction";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Button } from "../shadcnui/button";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
@@ -14,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../shadcnui/select";
+import { toast } from "../shadcnui/toast";
 
 type studentRegisterForm = {
   teacher: {
@@ -26,7 +29,7 @@ type studentRegisterForm = {
       stream: string;
     }[];
 
-    subjects: {
+    subject: {
       id: string;
       subject: string;
     }[];
@@ -36,12 +39,15 @@ type studentRegisterForm = {
 const RegisterStudent = ({ teacher }: studentRegisterForm) => {
   // const [image, setImage] = useState(false);
   // Stream data
+
+  const { push } = useRouter();
   const stream = ["Arts", "Commerce", "Science"];
 
   const {
     control,
     handleSubmit,
-    formState: { isDirty },
+    reset,
+    formState: { isDirty, isSubmitting },
   } = useForm({
     resolver: zodResolver(studentSchema),
 
@@ -85,8 +91,28 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     item.streams.some((s) => s.stream === selectedStream),
   );
 
-  const handleSubmitForm = (fdata: studentSchemaType) => {
-    console.log(fdata);
+  const handleSubmitForm = async (fData: studentSchemaType) => {
+    const { isSuccess, message, title } = await studentServerAction(fData);
+
+    if (isSuccess) {
+      toast.add({
+        type: "isSuccess",
+        title: title,
+        description: message,
+        priority: "high",
+      });
+
+      reset();
+
+      push("/");
+    } else {
+      toast.add({
+        type: "error",
+        title: title,
+        description: message,
+        priority: "high",
+      });
+    }
   };
 
   return (
@@ -190,7 +216,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               {stream.map((item) => (
                 <Button
                   type="button"
-                  disabled={!isDirty}
+                  disabled={!isDirty || isSubmitting}
                   variant={field.value !== item ? "secondary" : "default"}
                   onClick={() => {
                     if (field.value !== item) {
@@ -221,7 +247,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
               name={field.name}
               value={field.value}
               onValueChange={field.onChange}
-              disabled={!selectedStream}>
+              disabled={!selectedStream || isSubmitting}>
               <SelectTrigger
                 id={field.name}
                 aria-invalid={fieldState.invalid}>
@@ -246,7 +272,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
       <Button
         className={"w-full"}
         type="submit"
-        disabled={!isDirty}
+        disabled={isSubmitting || !isDirty}
         variant={"default"}>
         Register Student
       </Button>

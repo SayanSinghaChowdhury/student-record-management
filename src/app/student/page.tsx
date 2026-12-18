@@ -17,7 +17,7 @@ const page = async () => {
   const teacherData = await prisma.teacher.findMany({
     include: {
       streams: true,
-      subjects: true,
+      subject: true,
     },
   });
 

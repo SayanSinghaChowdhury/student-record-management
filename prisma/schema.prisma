@@ -13,13 +13,25 @@ datasource db {
 }
 
 //  relation  with subject stream & subject connect with teacher  
+
 model Teacher {
   id       String    @id @default(uuid())
   fullName String
   email    String
   phNumber String
+  subject  Subject[]
   streams  Stream[]
-  subjects Subject[]
+
+  studentId String?
+}
+
+model Student {
+  id       String @id @default(uuid())
+  fullName String
+  email    String
+  phNumber String
+  stream   String
+  teacher  String
 }
 
 model Stream {

@@ -98,8 +98,6 @@ const RegisterTeacher = () => {
       });
     }
 
-    console.log(fdata);
-
     reset();
   };
 
@@ -214,10 +212,8 @@ const RegisterTeacher = () => {
         control={control}
         render={({ field, fieldState }) => (
           <Field
-            className="pb-10"
+            className="pb-4"
             data-invalid={fieldState.invalid}>
-            <FieldLabel>Subjects</FieldLabel>
-
             <Popover>
               <PopoverTrigger
                 render={
@@ -269,7 +265,7 @@ const RegisterTeacher = () => {
       />
       {/* Submit */}
       <Button
-        disabled={!isDirty}
+        disabled={!isDirty || isSubmitting}
         type="submit"
         className="w-full">
         Register Teacher

@@ -13,7 +13,7 @@ export const teacherServerAction = async (fdata: teacherSchemaType) => {
         phNumber: fdata.phNumber,
 
         // Create Stream
-        streams: {
+        stream: {
           create: {
             stream: fdata.stream,
           },
