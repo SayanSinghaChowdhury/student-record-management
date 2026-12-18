@@ -9,7 +9,7 @@ type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
 const ThemeProvider = ({ children, ...props }: ThemeProviderProps) => {
   return (
     <NextThemesProvider {...props}>
-      {children}
+      <main> {children}</main>
 
       <Toaster timeout={2000} />
     </NextThemesProvider>
