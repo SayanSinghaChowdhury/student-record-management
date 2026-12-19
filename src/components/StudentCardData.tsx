@@ -1,14 +1,42 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "./shadcnui/card";
+import { StudentGetPayload } from "@generated/prisma/models";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./shadcnui/card";
 
-const StudentCardData = () => {
+type studentCardData = {
+  studentInfo: StudentGetPayload<{
+    select: {
+      fullName: true;
+      email: true;
+      phNumber: true;
+      id: true;
+      stream: true;
+      teacher: true;
+    };
+  }>;
+};
+
+const StudentCardData = ({
+  studentInfo: { fullName, email, id, phNumber, stream, teacher },
+}: studentCardData) => {
   return (
-    <Card className="w-xs">
+    <Card className="w-sm">
       <CardHeader>
-        <CardTitle>Hi</CardTitle>
+        <CardTitle>img</CardTitle>
+        <CardDescription>{fullName}</CardDescription>
       </CardHeader>
-      <CardContent>STudent Data</CardContent>
+      <CardContent>
+        <span>{email}</span>
+        <span>{phNumber}</span>
+        <span>{stream}</span>
+        <span>{teacher}</span>
+      </CardContent>
     </Card>
   );
 };

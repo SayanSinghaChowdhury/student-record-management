@@ -1,9 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/shadcnui/card";
+import StudentCardData from "@/components/StudentCardData";
 import prisma from "@/lib/dbClient/prisma";
 import { Metadata } from "next";
 
@@ -13,7 +8,16 @@ export const metadata: Metadata = {
 };
 
 const page = async () => {
-  const studentCard = await prisma.student.findMany({});
+  const studentCard = await prisma.student.findMany({
+    select: {
+      fullName: true,
+      email: true,
+      id: true,
+      phNumber: true,
+      teacher: true,
+      stream: true,
+    },
+  });
 
   if (studentCard.length === 0) {
     return (
@@ -27,26 +31,12 @@ const page = async () => {
     return (
       <>
         <section className="mx-52 grid gap-8 pt-20 sm:grid-cols-none md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-          <Card className="w-xs">
-            <CardHeader>
-              <CardTitle>Hi</CardTitle>
-            </CardHeader>
-            <CardContent>STudent Data</CardContent>
-          </Card>
-
-          <Card className="w-xs">
-            <CardHeader>
-              <CardTitle>Hi</CardTitle>
-            </CardHeader>
-            <CardContent>STudent Data</CardContent>
-          </Card>
-
-          <Card className="w-xs">
-            <CardHeader>
-              <CardTitle>Hi</CardTitle>
-            </CardHeader>
-            <CardContent>STudent Data</CardContent>
-          </Card>
+          {studentCard.map((data) => (
+            <StudentCardData
+              key={data.id}
+              studentInfo={data}
+            />
+          ))}
         </section>
       </>
     );

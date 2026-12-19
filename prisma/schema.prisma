@@ -22,7 +22,7 @@ model Teacher {
   subject  Subject[]
   streams  Stream[]
 
-  studentId String?
+  
 }
 
 model Student {
@@ -31,7 +31,7 @@ model Student {
   email    String
   phNumber String
   stream   String
-  teacher  String
+
 }
 
 model Stream {
