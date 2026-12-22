@@ -21,17 +21,15 @@ model Teacher {
   phNumber String
   subject  Subject[]
   streams  Stream[]
-
-  
 }
 
 model Student {
-  id       String @id @default(uuid())
-  fullName String
-  email    String
-  phNumber String
-  stream   String
-
+  id          String @id @default(uuid())
+  stuFullName String
+  stuEmail    String
+  stuPhNumber String
+  stuStream   String
+  stuTeacher  String
 }
 
 model Stream {

@@ -14,29 +14,29 @@ export const teacherSchema = z.object({
     .min(1, "Phone number is required")
     .max(10, "Maximum 10 digits allowed"),
 
-  stream: z.string().min(1, "Please select a stream"),
+  streams: z.string().min(1, "Please select a stream"),
 
   subject: z.array(z.string()).min(1, "Please select all 6 subjects"),
 });
 
 export const studentSchema = z.object({
-  fullName: z
+  stuFullName: z
     .string({ error: "enter your full name" })
     .min(6, { error: "we need minimum 6 character" })
     .max(32, { error: "maximum 32 character" }),
 
-  email: z.email({ error: "enter your email" }),
+  stuEmail: z.email({ error: "enter your email" }),
 
-  phNumber: z
+  stuPhNumber: z
     .string({ error: "enter your phone number" })
     .min(1, { error: "wrong format" })
     .max(10, { error: "maximum 10 character" }),
 
-  stream: z
+  stuStream: z
     .string({ error: "enter your stream" })
     .min(1, { error: "enter your stream" }),
 
-  teacher: z
+  stuTeacher: z
     .string({ error: "select your teacher" })
     .min(1, { error: "select your teacher" }),
 });

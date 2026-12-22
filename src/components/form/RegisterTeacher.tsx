@@ -62,7 +62,7 @@ const RegisterTeacher = () => {
       fullName: "",
       email: "",
       phNumber: "",
-      stream: "",
+      streams: "",
       subject: [],
     },
 
@@ -71,7 +71,7 @@ const RegisterTeacher = () => {
   // Watch stream value
   const selectedStream = useWatch({
     control,
-    name: "stream",
+    name: "streams",
   });
 
   const handleSubmitForm = async (fdata: teacherSchemaType) => {
@@ -169,7 +169,7 @@ const RegisterTeacher = () => {
       />
       {/* Stream */}
       <Controller
-        name="stream"
+        name="streams"
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>

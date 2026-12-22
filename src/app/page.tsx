@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 const page = async () => {
   const studentCard = await prisma.student.findMany({
     select: {
-      fullName: true,
-      email: true,
+      stuFullName: true,
+      stuEmail: true,
       id: true,
-      phNumber: true,
-      teacher: true,
-      stream: true,
+      stuPhNumber: true,
+      stuTeacher: true,
+      stuStream: true,
     },
   });
 

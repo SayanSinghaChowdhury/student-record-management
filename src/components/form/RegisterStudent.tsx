@@ -52,11 +52,11 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     resolver: zodResolver(studentSchema),
 
     defaultValues: {
-      fullName: "",
-      email: "",
-      phNumber: "",
-      stream: "",
-      teacher: "",
+      stuFullName: "",
+      stuEmail: "",
+      stuPhNumber: "",
+      stuStream: "",
+      stuTeacher: "",
     },
     mode: "all",
   });
@@ -84,7 +84,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
   // Watch stream value
   const selectedStream = useWatch({
     control,
-    name: "stream",
+    name: "stuStream",
   });
 
   const filteredTeachers = teacher.filter((item) =>
@@ -147,7 +147,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
       {/* name */}
 
       <Controller
-        name="fullName"
+        name="stuFullName"
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
@@ -167,7 +167,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
 
       {/* email */}
       <Controller
-        name="email"
+        name="stuEmail"
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
@@ -187,7 +187,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
 
       {/* ph-number */}
       <Controller
-        name="phNumber"
+        name="stuPhNumber"
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
@@ -207,7 +207,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
 
       {/* stream */}
       <Controller
-        name="stream"
+        name="stuStream"
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
@@ -236,7 +236,7 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
 
       {/* teacher */}
       <Controller
-        name="teacher"
+        name="stuTeacher"
         control={control}
         render={({ field, fieldState }) => (
           <Field

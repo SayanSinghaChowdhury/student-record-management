@@ -12,31 +12,33 @@ import {
 type studentCardData = {
   studentInfo: StudentGetPayload<{
     select: {
-      fullName: true;
-      email: true;
-      phNumber: true;
+      stuFullName: true;
+      stuEmail: true;
+      stuPhNumber: true;
       id: true;
-      stream: true;
-      teacher: true;
+      stuStream: true;
+      stuTeacher: true;
     };
   }>;
 };
 
 const StudentCardData = ({
-  studentInfo: { fullName, email, id, phNumber, stream, teacher },
+  studentInfo: {
+    stuFullName,
+    stuEmail,
+    id,
+    stuPhNumber,
+    stuStream,
+    stuTeacher,
+  },
 }: studentCardData) => {
   return (
     <Card className="w-sm">
       <CardHeader>
         <CardTitle>img</CardTitle>
-        <CardDescription>{fullName}</CardDescription>
+        <CardDescription></CardDescription>
       </CardHeader>
-      <CardContent>
-        <span>{email}</span>
-        <span>{phNumber}</span>
-        <span>{stream}</span>
-        <span>{teacher}</span>
-      </CardContent>
+      <CardContent></CardContent>
     </Card>
   );
 };

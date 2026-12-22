@@ -13,14 +13,14 @@ export const teacherServerAction = async (fdata: teacherSchemaType) => {
         phNumber: fdata.phNumber,
 
         // Create Stream
-        stream: {
+        streams: {
           create: {
-            stream: fdata.stream,
+            stream: fdata.streams,
           },
         },
 
         // Create multiple Subjects
-        subjects: {
+        subject: {
           create: fdata.subject.map((item) => ({
             subject: item,
           })),

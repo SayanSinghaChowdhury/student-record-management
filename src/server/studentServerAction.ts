@@ -8,11 +8,11 @@ const studentServerAction = async (fData: studentSchemaType) => {
   try {
     await prisma.student.create({
       data: {
-        fullName: fData.fullName,
-        email: fData.email,
-        phNumber: fData.phNumber,
-        stream: fData.stream,
-        teacher: fData.teacher,
+        stuFullName: fData.stuFullName,
+        stuEmail: fData.stuEmail,
+        stuPhNumber: fData.stuPhNumber,
+        stuStream: fData.stuStream,
+        stuTeacher: fData.stuTeacher,
       },
     });
 
