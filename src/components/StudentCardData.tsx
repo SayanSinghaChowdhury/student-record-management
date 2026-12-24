@@ -3,6 +3,7 @@
 import { StudentGetPayload, TeacherGetPayload } from "@generated/prisma/models";
 import { PencilIcon, PenSquareIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useFilePicker } from "use-file-picker";
 import { FileSizeValidator } from "use-file-picker/validators";
 import { Avatar, AvatarFallback, AvatarImage } from "./shadcnui/avatar";
@@ -82,95 +83,107 @@ const StudentCardData = ({
     onClear: () => setImage(false),
   });
 
+  const { handleSubmit } = useForm({});
+
+  const imageHandler = () => {
+    const imageData = filesContent[0]?.content;
+
+    if (!imageData) return;
+
+    console.log(imageData);
+  };
+
   return (
     <Card className="w-sm">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
-          <Dialog
-            open={open}
-            onOpenChange={setOpen}>
-            <DialogTrigger
-              render={
-                <button type="button">
-                  <div className="group relative w-fit cursor-pointer">
-                    <Avatar className="size-20 border-2 border-gray-400 shadow-sm">
+          <form onSubmit={handleSubmit(imageHandler)}>
+            <Dialog
+              open={open}
+              onOpenChange={setOpen}>
+              <DialogTrigger
+                render={
+                  <button type="button">
+                    <div className="group relative w-fit cursor-pointer">
+                      <Avatar className="size-20 border-2 border-gray-400 shadow-sm">
+                        <AvatarImage
+                          src="https://placehold.co/184x184/png"
+                          className="object-cover transition-opacity duration-200 group-hover:opacity-50"
+                        />
+                        <AvatarFallback>IMG</AvatarFallback>
+                      </Avatar>
+
+                      <div className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <PencilIcon className="text-foreground size-4" />
+                      </div>
+                    </div>
+                  </button>
+                }
+              />
+
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle className="text-center">
+                    Change Your Image
+                  </DialogTitle>
+
+                  <DialogDescription className="text-center">
+                    Select an image to update your profile picture.
+                  </DialogDescription>
+                </DialogHeader>
+
+                <button
+                  className="grid place-items-center"
+                  onClick={openFilePicker}
+                  type="submit">
+                  {!image && (
+                    <Avatar className="border-muted size-40 border-4 shadow-sm">
                       <AvatarImage
-                        src="https://placehold.co/184x184/png"
-                        className="object-cover transition-opacity duration-200 group-hover:opacity-50"
+                        src={"https://placehold.co/184x184/png"}
+                        className="object-cover"
                       />
+
                       <AvatarFallback>IMG</AvatarFallback>
                     </Avatar>
+                  )}
 
-                    <div className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      <PencilIcon className="text-foreground size-4" />
-                    </div>
-                  </div>
+                  {filesContent.map(({ content, name }) => (
+                    <Avatar
+                      className={"border-muted size-40 border-4 shadow-sm"}
+                      key={name}>
+                      <AvatarImage src={content} />
+                      <AvatarFallback>{name}</AvatarFallback>
+                    </Avatar>
+                  ))}
                 </button>
-              }
-            />
 
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle className="text-center">
-                  Change Your Image
-                </DialogTitle>
+                <DialogFooter className="flex flex-col gap-2 sm:flex-row">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      clear();
+                      setOpen(false);
+                    }}>
+                    Cancel
+                  </Button>
 
-                <DialogDescription className="text-center">
-                  Select an image to update your profile picture.
-                </DialogDescription>
-              </DialogHeader>
+                  <Button
+                    type="button"
+                    className="w-full"
+                    disabled={!image}
+                    onClick={() => {
+                      // Upload logic will go here
 
-              <button
-                className="grid place-items-center"
-                onClick={openFilePicker}
-                type="submit">
-                {!image && (
-                  <Avatar className="border-muted size-40 border-4 shadow-sm">
-                    <AvatarImage
-                      src={"https://placehold.co/184x184/png"}
-                      className="object-cover"
-                    />
-
-                    <AvatarFallback>IMG</AvatarFallback>
-                  </Avatar>
-                )}
-
-                {filesContent.map(({ content, name }) => (
-                  <Avatar
-                    className={"border-muted size-40 border-4 shadow-sm"}
-                    key={name}>
-                    <AvatarImage src={content} />
-                    <AvatarFallback>{name}</AvatarFallback>
-                  </Avatar>
-                ))}
-              </button>
-
-              <DialogFooter className="flex flex-col gap-2 sm:flex-row">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    clear();
-                    setOpen(false);
-                  }}>
-                  Cancel
-                </Button>
-
-                <Button
-                  type="button"
-                  className="w-full"
-                  disabled={!image}
-                  onClick={() => {
-                    // Upload logic will go here
-
-                    setOpen(false);
-                  }}>
-                  Upload
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+                      setOpen(false);
+                    }}>
+                    Upload
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </form>
 
           <Badge className="rounded-sm">{stuStream}</Badge>
         </CardTitle>

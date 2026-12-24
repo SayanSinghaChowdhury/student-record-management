@@ -24,12 +24,20 @@ model Teacher {
 }
 
 model Student {
-  id          String @id @default(uuid())
+  id          String      @id @default(uuid())
   stuFullName String
   stuEmail    String
   stuPhNumber String
   stuStream   String
   stuTeacher  String
+  userImages  UserImage[]
+}
+
+model UserImage {
+  id        String  @id @default(uuid())
+  imgUrl    String
+  studentId String
+  student   Student @relation(fields: [studentId], references: [id])
 }
 
 model Stream {
