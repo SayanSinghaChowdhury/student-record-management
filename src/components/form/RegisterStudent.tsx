@@ -61,26 +61,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     mode: "all",
   });
 
-  // const { openFilePicker, filesContent } = useFilePicker({
-  //   multiple: false,
-  //   accept: "image/*",
-  //   readAs: "DataURL",
-
-  //   validators: [
-  //     new FileSizeValidator({ maxFileSize: 5 * 1024 * 1024 /* 50 MB */ }),
-  //   ],
-
-  //   onFilesSuccessfullySelected: () => setImage(true),
-
-  //   onFilesRejected: () => {
-  //     toast.add({
-  //       type: "failed",
-  //       title: "the image file size less than 5-mb require",
-  //     });
-  //   },
-  //   onClear: () => setImage(false),
-  // });
-
   // Watch stream value
   const selectedStream = useWatch({
     control,
@@ -119,31 +99,6 @@ const RegisterStudent = ({ teacher }: studentRegisterForm) => {
     <form
       onSubmit={handleSubmit(handleSubmitForm)}
       className="grid items-center justify-center gap-3">
-      {/* <button
-        className="grid place-items-center"
-        onClick={openFilePicker}
-        type="submit">
-        {!image && (
-          <Avatar className="border-muted size-20 border-2 shadow-sm">
-            <AvatarImage
-              src={"https://placehold.co/184x184/png"}
-              className="object-cover"
-            />
-
-            <AvatarFallback>IMG</AvatarFallback>
-          </Avatar>
-        )}
-
-        {filesContent.map(({ content, name }) => (
-          <Avatar
-            className={"size-20"}
-            key={name}>
-            <AvatarImage src={content} />
-            <AvatarFallback>{name}</AvatarFallback>
-          </Avatar>
-        ))}
-      </button> */}
-
       {/* name */}
 
       <Controller

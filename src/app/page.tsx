@@ -19,6 +19,14 @@ const page = async () => {
     },
   });
 
+  const teacherCard = await prisma.teacher.findMany({
+    select: {
+      email: true,
+      phNumber: true,
+      subject: true,
+    },
+  });
+
   if (studentCard.length === 0) {
     return (
       <>
@@ -31,10 +39,11 @@ const page = async () => {
     return (
       <>
         <section className="mx-52 grid gap-8 pt-20 sm:grid-cols-none md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-          {studentCard.map((data) => (
+          {studentCard.map((data, index) => (
             <StudentCardData
               key={data.id}
               studentInfo={data}
+              teacherInfo={teacherCard[index]}
             />
           ))}
         </section>
