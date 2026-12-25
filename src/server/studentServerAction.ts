@@ -3,6 +3,7 @@
 import prisma from "@/lib/dbClient/prisma";
 import { studentSchemaType } from "@/lib/types";
 import { PrismaClientInitializationError } from "@generated/prisma/internal/prismaNamespace";
+import { revalidatePath } from "next/cache";
 
 const studentServerAction = async (fData: studentSchemaType) => {
   try {
@@ -13,8 +14,11 @@ const studentServerAction = async (fData: studentSchemaType) => {
         stuPhNumber: fData.stuPhNumber,
         stuStream: fData.stuStream,
         stuTeacher: fData.stuTeacher,
+        stuImage: "",
       },
     });
+
+    revalidatePath("/");
 
     return {
       isSuccess: true,

@@ -30,15 +30,9 @@ model Student {
   stuPhNumber String
   stuStream   String
   stuTeacher  String
-  userImages  UserImage[]
+  stuImage    String
 }
 
-model UserImage {
-  id        String  @id @default(uuid())
-  imgUrl    String
-  studentId String
-  student   Student @relation(fields: [studentId], references: [id])
-}
 
 model Stream {
   id        String  @id @default(uuid())

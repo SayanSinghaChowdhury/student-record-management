@@ -16,6 +16,7 @@ const page = async () => {
       stuPhNumber: true,
       stuTeacher: true,
       stuStream: true,
+      stuImage: true,
     },
   });
 
@@ -38,11 +39,12 @@ const page = async () => {
   } else {
     return (
       <>
-        <section className="mx-52 grid gap-8 pt-20 sm:grid-cols-none md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
+        <section className="mx-52 grid gap-12 pt-20 sm:grid-cols-none md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
           {studentCard.map((data, index) => (
             <StudentCardData
               key={data.id}
               studentInfo={data}
+
               teacherInfo={teacherCard[index]}
             />
           ))}

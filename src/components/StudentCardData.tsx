@@ -1,5 +1,6 @@
 "use client";
 
+import imageServerAction from "@/server/imageServerAction";
 import { StudentGetPayload, TeacherGetPayload } from "@generated/prisma/models";
 import { PencilIcon, PenSquareIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
@@ -36,6 +37,7 @@ type studentCardData = {
       id: true;
       stuStream: true;
       stuTeacher: true;
+      stuImage: true;
     };
   }>;
 
@@ -56,6 +58,7 @@ const StudentCardData = ({
     stuPhNumber,
     stuStream,
     stuTeacher,
+    stuImage,
   },
 
   teacherInfo: { email, phNumber, subject },
@@ -63,7 +66,7 @@ const StudentCardData = ({
   const [image, setImage] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const { openFilePicker, filesContent, clear } = useFilePicker({
+  const { openFilePicker, filesContent, clear, plainFiles } = useFilePicker({
     multiple: false,
     accept: "image/*",
     readAs: "DataURL",
@@ -85,19 +88,39 @@ const StudentCardData = ({
 
   const { handleSubmit } = useForm({});
 
-  const imageHandler = () => {
-    const imageData = filesContent[0]?.content;
+  // const currentImg = `${stuImage}`;
 
-    if (!imageData) return;
+  const imageHandler = async () => {
+    const { isSuccess, message, title } = await imageServerAction(
+      id,
 
-    console.log(imageData);
+      plainFiles[0],
+    );
+
+    if (isSuccess) {
+      toast.add({
+        type: "isSuccess",
+        title: title,
+        description: message,
+        priority: "high",
+      });
+
+      clear();
+    } else {
+      toast.add({
+        type: "error",
+        title: title,
+        description: message,
+        priority: "high",
+      });
+    }
   };
 
   return (
-    <Card className="w-sm">
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between">
-          <form onSubmit={handleSubmit(imageHandler)}>
+    <form onSubmit={handleSubmit(imageHandler)}>
+      <Card className="w-sm">
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between">
             <Dialog
               open={open}
               onOpenChange={setOpen}>
@@ -105,13 +128,15 @@ const StudentCardData = ({
                 render={
                   <button type="button">
                     <div className="group relative w-fit cursor-pointer">
-                      <Avatar className="size-20 border-2 border-gray-400 shadow-sm">
-                        <AvatarImage
-                          src="https://placehold.co/184x184/png"
-                          className="object-cover transition-opacity duration-200 group-hover:opacity-50"
-                        />
-                        <AvatarFallback>IMG</AvatarFallback>
-                      </Avatar>
+                      {
+                        <Avatar className={"size-20"}>
+                          <AvatarImage
+                            src={`${stuImage}`}
+                            alt="@img"
+                          />
+                          <AvatarFallback>CI</AvatarFallback>
+                        </Avatar>
+                      }
 
                       <div className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                         <PencilIcon className="text-foreground size-4" />
@@ -135,11 +160,11 @@ const StudentCardData = ({
                 <button
                   className="grid place-items-center"
                   onClick={openFilePicker}
-                  type="submit">
+                  type="button">
                   {!image && (
                     <Avatar className="border-muted size-40 border-4 shadow-sm">
                       <AvatarImage
-                        src={"https://placehold.co/184x184/png"}
+                        src={`${stuImage}`}
                         className="object-cover"
                       />
 
@@ -160,86 +185,85 @@ const StudentCardData = ({
                 <DialogFooter className="flex flex-col gap-2 sm:flex-row">
                   <Button
                     type="button"
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => {
-                      clear();
-                      setOpen(false);
-                    }}>
-                    Cancel
-                  </Button>
-
-                  <Button
-                    type="button"
                     className="w-full"
                     disabled={!image}
-                    onClick={() => {
-                      // Upload logic will go here
 
+                    onClick={() => {
                       setOpen(false);
+                      imageHandler();
                     }}>
                     Upload
                   </Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
-          </form>
 
-          <Badge className="rounded-sm">{stuStream}</Badge>
-        </CardTitle>
-      </CardHeader>
-      {/* <Separator /> */}
-      <CardContent>
-        <div className="flex place-items-center gap-1">
-          <h2 className="font-semibold">{stuFullName}</h2>
-          <span className="text-xs font-light opacity-50">
-            ( Happy learning 🎉)
-          </span>
-        </div>
-
-        <div className="flex place-items-center gap-1">
-          <h2 className="font-semibold">{stuTeacher}</h2>
-          <span className="text-xs font-light opacity-50">
-            (Assigned teacher Details...)
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-3">
-          {subject.map((item) => (
             <Badge
-              className="rounded-sm"
-              key={item.id}
-              variant="secondary">
-              {item.subject}
+              variant={"default"}
+              className="rounded-sm">
+              {stuStream}
             </Badge>
-          ))}
-        </div>
+          </CardTitle>
+        </CardHeader>
+        {/* <Separator /> */}
+        <CardContent>
+          <div className="flex place-items-center gap-1">
+            <h2 className="font-semibold">{stuFullName}</h2>
+            <span className="text-xs font-light opacity-50">
+              ( Happy learning 🎉)
+            </span>
+          </div>
 
-        <div className="flex place-items-center gap-1">
-          <h2 className="text-xs font-semibold">Email:</h2>
-          <span className="opacity-50"> {email}</span>
-        </div>
+          <div className="flex place-items-center gap-1">
+            <h2 className="font-semibold">{stuTeacher}</h2>
+            <span className="text-xs font-light opacity-50">
+              (Assigned teacher...)
+            </span>
+          </div>
 
-        <div className="flex place-items-center gap-1">
-          <h2 className="text-xs font-semibold">Ph-number:</h2>
-          <span className="opacity-50">+91-{phNumber}</span>
-        </div>
-      </CardContent>
-      <CardFooter className="grid w-full grid-cols-2 place-items-center gap-3">
-        <Button
-          variant={"destructive"}
-          className="w-full">
-          {/* Delete */}
-          <Trash2Icon />
-          Delete
-        </Button>
-        {/* Edit */}
-        <Button className="w-full">
-          <PenSquareIcon />
-          Edit
-        </Button>
-      </CardFooter>
-    </Card>
+          <div className="flex flex-wrap gap-3">
+            {subject.map((item) => (
+              <Badge
+                className="rounded-sm"
+                key={item.id}
+                variant="secondary">
+                {item.subject}
+              </Badge>
+            ))}
+          </div>
+
+          <div className="flex place-items-center gap-1">
+            <h2 className="text-xs font-semibold">Email:</h2>
+            <span className="opacity-50"> {email}</span>
+          </div>
+
+          {/* <img
+            sizes="200"
+            src={`${stuImage}`}
+            alt="img"
+          /> */}
+
+          <div className="flex place-items-center gap-1">
+            <h2 className="text-xs font-semibold">Ph-number:</h2>
+            <span className="opacity-50">+91-{phNumber}</span>
+          </div>
+        </CardContent>
+        <CardFooter className="grid w-full grid-cols-2 place-items-center gap-3">
+          <Button
+            variant={"destructive"}
+            className="w-full">
+            {/* Delete */}
+            <Trash2Icon />
+            Delete
+          </Button>
+          {/* Edit */}
+          <Button className="w-full">
+            <PenSquareIcon />
+            Edit
+          </Button>
+        </CardFooter>
+      </Card>
+    </form>
   );
 };
 

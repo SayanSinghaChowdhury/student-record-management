@@ -3,6 +3,7 @@
 import prisma from "@/lib/dbClient/prisma";
 import { teacherSchemaType } from "@/lib/types";
 import { PrismaClientInitializationError } from "@generated/prisma/internal/prismaNamespace";
+import { revalidatePath } from "next/cache";
 
 export const teacherServerAction = async (fdata: teacherSchemaType) => {
   try {
@@ -27,6 +28,10 @@ export const teacherServerAction = async (fdata: teacherSchemaType) => {
         },
       },
     });
+    revalidatePath("/student");
+
+    revalidatePath("/");
+
     return {
       isSuccess: true,
 

@@ -40,3 +40,8 @@ export const studentSchema = z.object({
     .string({ error: "select your teacher" })
     .min(1, { error: "select your teacher" }),
 });
+
+export const imageStudent = z.object({
+  imgUrl: z.string({ error: "Image required" }),
+  oldImg: z.string(),
+});
